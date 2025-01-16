@@ -3,7 +3,7 @@
 Summary: CGI-FormMagick module for perl
 %define name perl-CGI-FormMagick
 %define version 0.93
-%define release 8
+%define release 9
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -15,6 +15,7 @@ Patch2: perl-CGI-FormMagick-0.93-bz10210-uninitialized_what_to_make.patch
 Patch3: perl-CGI-FormMagick-0.93-csrf.patch
 Patch4: perl-CGI-FormMagick-CSRFtimeout.patch
 Patch5: perl-CGI-FormMagick-0.93-bz10902-csrf-timeout.patch
+Patch6: perl-CGI-FormMagick-0.93-fetching.patch
 Url: http://www.cpan.org
 BuildRoot: /var/tmp/perl-CGI-FormMagick-buildroot/
 BuildArchitectures: noarch
@@ -47,6 +48,7 @@ to generate HTML wizard-like forms.  It has support for I18N/L10N.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
 
 %build
 grep -rsl '^#!.*perl' . |
@@ -83,6 +85,9 @@ find $RPM_BUILD_ROOT/usr -type f -print | sed "s@^$RPM_BUILD_ROOT@@g" | grep -v 
 %defattr(-,root,root)
 
 %changelog
+* Wed Jan 15 2025 Jean-Philippe Pialasse <jpp@koozali.org> 0.93-9.sme
+- fix warning CGI::param called in list context [SME: 12608]
+
 * Fri Jul 14 2023 BogusDateBot
 - Eliminated rpmbuild "bogus date" warnings due to inconsistent weekday,
   by assuming the date is correct and changing the weekday.
